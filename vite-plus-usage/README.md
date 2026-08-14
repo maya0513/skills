@@ -1,6 +1,6 @@
 # vite-plus-usage
 
-Agent skill for **[Vite+](https://viteplus.dev) (vite-plus, the `vp` CLI)** — [VoidZero](https://voidzero.dev)'s unified toolchain that manages the Node runtime, package manager, and Vite/Vitest/Oxlint/Oxfmt/tsdown behind one command.
+Agent skill for **[Vite+](https://viteplus.dev) (vite-plus, the `vp` CLI)** — [VoidZero](https://voidzero.dev)'s unified toolchain that manages the Node runtime, package manager, and Vite/Vitest/Oxlint/Oxfmt/Rolldown/tsdown/Vite Task behind one command.
 
 This follows the open [Agent Skills](https://agentskills.io) format.
 

@@ -14,62 +14,23 @@ Ships very frequently, so flags and config keys below can drift. **If something 
 - `node_modules/vite-plus/docs` - full docs, offline, in the project
 - https://viteplus.dev/guide/ - same docs online
 
-## CLI
+## Project setup
+
+When setting up a new Vite+ project or materially changing its shared toolchain configuration, read [references/project-setup.md](references/project-setup.md) first.
+
+## Everyday use
 
 Common commands: `vp install`, `vp dev`, `vp build`, `vp preview`, `vp test`, `vp check`, `vp lint`, `vp fmt`, `vp add`, and `vp run`.
 
 Dependency commands such as `vp add` auto-detect the project's package manager and delegate to it.
 
-## vite.config.ts
+`vp run <name>` runs a `package.json` script or a task under `run.tasks`; script and task names cannot overlap.
 
-`defineConfig` from `'vite-plus'` takes everything standard Vite takes, plus per-tool blocks:
+## Configuration
 
-```ts
-import { defineConfig } from 'vite-plus';
+Use `defineConfig` from `'vite-plus'`. Keep Vite, Vitest, Oxlint, Oxfmt, tsdown, staged-check, and create settings in `vite.config.ts`; use root `lint.overrides` / `fmt.overrides` for workspace-specific settings.
 
-export default defineConfig({
-  // ...ordinary Vite config: server, build, preview, plugins
-
-  test: {},   // Vitest
-  lint: {     // Oxlint
-    rules: {},
-    options: { typeAware: true, typeCheck: true },
-  },
-  fmt: {      // Oxfmt
-    singleQuote: true,
-  },
-});
-```
-
-Other blocks, same idea: `check`, `pack` (tsdown), `staged` (glob -> command, e.g. `{ '*.{js,ts}': 'vp check --fix' }`), `create`. In a monorepo, `lint.overrides` / `fmt.overrides` scope rules per package.
-
-## Vite Task
-
-`vp run <name>` runs a `package.json` script or a task under `run.tasks`; the names cannot overlap. Tasks are cached by default and automatically track files they read and write. Use `dependsOn` to order related tasks.
-
-Always keep task definitions in a separate `vite.tasks.ts`:
-
-```ts
-// vite.tasks.ts
-export const tasks = {
-  build: 'vp build',
-  deploy: {
-    command: 'deploy-script --prod',
-    dependsOn: ['build'],
-    cache: false,
-  },
-};
-```
-
-```ts
-// vite.config.ts
-import { defineConfig } from 'vite-plus';
-import { tasks } from './vite.tasks';
-
-export default defineConfig({
-  run: { tasks },
-});
-```
+Keep Vite Task definitions in a separate `vite.tasks.ts` and import them into `run.tasks`. Tasks are cached by default and track the files they read and write; use `dependsOn` for ordering.
 
 ## Gotchas
 
@@ -78,7 +39,5 @@ export default defineConfig({
 **Type-aware linting is silently skipped, not an error,** when `tsconfig.json` sets `compilerOptions.baseUrl` - `tsgolint` doesn't support it (`baseUrl` is removed in TypeScript 7). `vp lint --init` offers to fix it by running `vp dlx @andrewbranch/ts5to6 --fixBaseUrl .`; if that fails or is declined, Vite+ silently drops both options.
 
 **`check.fmt` / `check.lint` only gate the composite `vp check`** - standalone `vp fmt` / `vp lint` still run normally when they're `false`. There is no positive `--fmt` / `--lint` flag, only `--no-fmt` / `--no-lint`, so `vp check --no-fmt --no-lint` is how you get a type-check-only run.
-
-## Beyond this file
 
 For maintenance, `lazyPlugins()`, binaries, `vp env`, workflow guides, and troubleshooting, read the docs instead of guessing flags or config.

@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "no-ai-words": {
+      "severity": "warning"
+    },
+    "preset-ja-technical-writing": {
+      "ja-no-weak-phrase": false,
+      "max-kanji-continuous-len": false,
+      "no-mix-dearu-desumasu": {
+        "preferInBody": "である",
+        "preferInList": "である"
+      },
+      "sentence-length": {
+        "max": 100
+      }
+    }
+  }
+}

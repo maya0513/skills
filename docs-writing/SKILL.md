@@ -17,7 +17,7 @@ description: "README.mdとAGENTS.mdを書く・直す・レビューするとき
 
 新しいドキュメントの種類（`docs/` 配下、`CONTRIBUTING.md` など）を増やすのは、読者と、README.md・AGENTS.mdでは足りない理由が言えるときだけにする。
 
-README.mdの詳細は [references/readme-md.md](references/readme-md.md)、AGENTS.mdの詳細は [references/agents-md.md](references/agents-md.md)、悪い例と良い例の対は [references/examples.md](references/examples.md) を読む。
+README.mdの詳細は [references/readme-md.md](references/readme-md.md)、AGENTS.mdの詳細は [references/agents-md.md](references/agents-md.md)、悪い例と良い例の対は [references/examples.md](references/examples.md)、textlintによる機械検査は [references/textlint.md](references/textlint.md) を読む。
 
 ## 共通の原則
 
@@ -38,7 +38,7 @@ README.mdの詳細は [references/readme-md.md](references/readme-md.md)、AGENT
 - 何が変わるとこの記述は古くなるか。変わりやすいものほど、その場所へのリンクか生成に寄せる。
 - 消したら誰が困るか。困る人がいないものは消す。
 
-次の状態が見えたら掃除の合図である。同じ事実が複数箇所にある、読者の違う節が混ざっている、テンプレートの空欄が列挙されている、終わった経緯が残っている、コマンド1つで出せる一覧が書き写されている。
+次の状態が見えたら掃除の合図である。同じ事実が複数箇所にある。読者の違う節が混ざっている。テンプレートの空欄が列挙されている。終わった経緯が残っている。コマンド1つで出せる一覧が書き写されている。
 
 掃除は引き算で行う。まず既存文書を棚卸しし、各項目を残す・移す・消すに分ける。消すものは名前を挙げて報告し、黙って落とさない。短くするためにライセンス・帰属・実測値を削らない。
 
@@ -48,4 +48,5 @@ README.mdの詳細は [references/readme-md.md](references/readme-md.md)、AGENT
 2. 同じ形の文書が複数あるときは、代表1件を先に仕上げて形を決めてから残りに適用する。分担して書かせる場合は、引き算の原則と空欄にしてよい欄を各担当の指示に明記する。
 3. 書き終えたら差分を棚卸しと突き合わせ、内容が黙って落ちていないか確認する。
 4. リンク切れ、コマンドと例の実在、翻訳版との構成の一致を確認する。
-5. 完成した文書を1件通読し、記入済みフォームではなく文書として読めるか判断する。
+5. 日本語の文書ではtextlintを実行し、指摘を直して再実行する。プロジェクトに設定が無い場合は、references/textlint.md の手順で導入を提案する。
+6. 完成した文書を1件通読し、記入済みフォームではなく文書として読めるか判断する。

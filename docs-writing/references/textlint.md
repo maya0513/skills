@@ -1,6 +1,6 @@
 # textlint
 
-textlintは表層の機械検査である。一文の長さ、読点の数、文体の統一、二重否定、ら抜き言葉、同じ助詞の連続、冗長な表現と、AIが使いがちな不自然な単語・言い回しを検出する。接続詞の連打は文書内の回数で警告する。内容の重複、肥大化、置き場所、読者に合っているかは判定できないので、SKILL.mdの原則と例で判断する。
+textlintは表層の機械検査である。一文の長さ、読点の数、文体の統一、二重否定、ら抜き言葉、同じ助詞の連続、冗長な表現と、AIが使いがちな不自然な単語・言い回しを検出する。接続詞の連打は文書内の回数で警告する。太字+コロンの箇条書き、絵文字装飾、文中・見出しの太字、述語+コロンで終わる文の後に続く箇条書きは `preset-ai-writing` が検出する。内容の重複、肥大化、置き場所、読者に合っているかは判定できないので、SKILL.mdの原則と例で判断する。
 
 ## 導入
 
@@ -11,7 +11,7 @@ textlintは表層の機械検査である。一文の長さ、読点の数、文
 3. devDependenciesへ入れる。
 
 ```bash
-npm install --save-dev textlint textlint-rule-preset-ja-technical-writing ./tools/textlint-rule-no-ai-words
+npm install --save-dev textlint textlint-rule-preset-ja-technical-writing @textlint-ja/textlint-rule-preset-ai-writing ./tools/textlint-rule-no-ai-words
 ```
 
 pnpmやyarnでも同じで、最後の1つはローカルディレクトリへの依存として入る。

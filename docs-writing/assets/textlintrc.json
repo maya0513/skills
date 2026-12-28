@@ -13,6 +13,7 @@
       "sentence-length": {
         "max": 100
       }
-    }
+    },
+    "@textlint-ja/preset-ai-writing": true
   }
 }

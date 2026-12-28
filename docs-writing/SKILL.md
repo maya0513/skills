@@ -17,7 +17,7 @@ description: "README.mdとAGENTS.mdを書く・直す・レビューするとき
 
 新しいドキュメントの種類（`docs/` 配下、`CONTRIBUTING.md` など）を増やすのは、読者と、README.md・AGENTS.mdでは足りない理由が言えるときだけにする。
 
-README.mdの詳細は [references/readme.md](references/readme.md)、AGENTS.mdの詳細は [references/agents-md.md](references/agents-md.md)、悪い例と良い例の対は [references/examples.md](references/examples.md) を読む。
+README.mdの詳細は [references/readme.md](references/readme.md)、AGENTS.mdの詳細は [references/agents.md](references/agents.md)、悪い例と良い例の対は [references/examples.md](references/examples.md) を読む。
 
 ## 共通の原則
 
